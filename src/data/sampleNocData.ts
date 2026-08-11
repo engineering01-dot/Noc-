@@ -1,0 +1,187 @@
+import { NOCRecord, AUTHORITIES_LIST, AuthorityKey, AuthorityDetail } from '../types/noc';
+
+const today = new Date().toISOString().split('T')[0];
+
+export const INITIAL_NOC_DATA: NOCRecord[] = [
+  {
+    id: 'noc-001',
+    nocNumber: 'NOC/2026/0891',
+    projectCode: 'INF-9021',
+    project: 'Sheikh Zayed Road Corridor Utility Diversion & Underpass Construction',
+    client: 'Roads & Transport Authority (RTA)',
+    location: 'SZR Km 18 to Km 22, Trade Centre Sector',
+    overallStatus: 'In Progress',
+    lastUpdated: today,
+    generalRemarks: 'Pending final clearance from Etihad Rail and DEWA water main relocation agreement.',
+    authorities: {
+      dewa: { status: 'Conditional', refNo: 'DEWA-W-8821', updatedDate: '2026-08-08', remarks: 'Relocation approved subject to night tie-in' },
+      sewerageRecycle: { status: 'Approved', refNo: 'DM-SEW-4412', updatedDate: '2026-08-01', remarks: 'No conflict with main line' },
+      agricultureIrrigation: { status: 'Approved', refNo: 'DM-AGR-0912', updatedDate: '2026-08-02', remarks: 'Approved' },
+      drainage: { status: 'Approved', refNo: 'DM-DRN-7731', updatedDate: '2026-08-05', remarks: 'Stormwater connection approved' },
+      du: { status: 'Approved', refNo: 'DU-NOC-1102', updatedDate: '2026-07-28', remarks: 'Fiber line protection plan agreed' },
+      empowerEmicool: { status: 'Approved', refNo: 'EMP-9921', updatedDate: '2026-08-04', remarks: 'Chilled water pipe clear' },
+      etihadRail: { status: 'Under Review', refNo: 'ER-2026-004', updatedDate: '2026-08-10', remarks: 'Rail protection zone clearance under evaluation' },
+      etisalat: { status: 'Approved', refNo: 'ETI-NOC-883', updatedDate: '2026-08-03', remarks: 'Approved' },
+      itsDept: { status: 'Approved', refNo: 'RTA-ITS-221', updatedDate: '2026-08-06', remarks: 'CCTV & VMS relocations cleared' },
+      parking: { status: 'Approved', refNo: 'RTA-PRK-009', updatedDate: '2026-07-30', remarks: 'Temporary parking detour verified' },
+      ptaPlanning: { status: 'Approved', refNo: 'PTA-PLN-312', updatedDate: '2026-08-01', remarks: 'Bus line rerouting approved' },
+      railAgency: { status: 'Conditional', refNo: 'RA-2026-118', updatedDate: '2026-08-09', remarks: 'Metro Red line settlement monitoring required' },
+      roadFacilityMaint: { status: 'Approved', refNo: 'RFM-9021', updatedDate: '2026-08-07', remarks: 'Asphalt cutting permit granted' },
+      roadDept: { status: 'Approved', refNo: 'RTA-RD-5521', updatedDate: '2026-08-07', remarks: 'Right of way clearance signed' },
+      rtaRow: { status: 'Approved', refNo: 'ROW-2026-90', updatedDate: '2026-08-08', remarks: 'ROW NOC active' },
+      environmental: { status: 'Approved', refNo: 'DM-ENV-332', updatedDate: '2026-08-02', remarks: 'EIA study accepted' },
+      trafficDept: { status: 'Under Review', refNo: 'TRF-8812', updatedDate: '2026-08-10', remarks: 'Traffic diversion phase 2 under inspection' },
+      tabreed: { status: 'N/A', remarks: 'Outside network zone' },
+      dusup: { status: 'Approved', refNo: 'DUSUP-G-110', updatedDate: '2026-08-05', remarks: 'High pressure gas pipeline trial pit complete' },
+      trafficEng: { status: 'Approved', refNo: 'TE-2026-441', updatedDate: '2026-08-07', remarks: 'Signal timing optimization approved' },
+    },
+    history: [
+      { id: 'h1', timestamp: '2026-08-10 14:30', author: 'Eng. Ahmed Al-Maktoum (NOC Lead)', authorityKey: 'etihadRail', previousStatus: 'Pending Submission', newStatus: 'Under Review', comment: 'Submitted revised protection zone drawing to Etihad Rail engineering committee' },
+      { id: 'h2', timestamp: '2026-08-09 11:15', author: 'Eng. Sarah Connor', authorityKey: 'railAgency', previousStatus: 'Under Review', newStatus: 'Conditional', comment: 'Conditional clearance granted upon installation of 24/7 prism monitoring on Metro pier 14' }
+    ]
+  },
+  {
+    id: 'noc-002',
+    nocNumber: 'NOC/2026/0410',
+    projectCode: 'R1048-P3',
+    project: 'Business Bay Canal Crossing Utility Bridge & Stormwater Discharge',
+    client: 'Dubai Holding / Musanada',
+    location: 'Business Bay Sector 4, Bay Square South',
+    overallStatus: 'Approved',
+    lastUpdated: '2026-08-09',
+    generalRemarks: 'All 20 clearances received. Final NOC Certificate issued by RTA ROW.',
+    authorities: {
+      dewa: { status: 'Approved', refNo: 'DEWA-2026-101', updatedDate: '2026-08-01', remarks: 'Approved' },
+      sewerageRecycle: { status: 'Approved', refNo: 'DM-SEW-9981', updatedDate: '2026-08-02', remarks: 'Approved' },
+      agricultureIrrigation: { status: 'Approved', refNo: 'DM-AGR-5012', updatedDate: '2026-08-01', remarks: 'Approved' },
+      drainage: { status: 'Approved', refNo: 'DM-DRN-1123', updatedDate: '2026-08-03', remarks: 'Approved' },
+      du: { status: 'Approved', refNo: 'DU-8821', updatedDate: '2026-08-04', remarks: 'Approved' },
+      empowerEmicool: { status: 'Approved', refNo: 'EMP-7712', updatedDate: '2026-08-02', remarks: 'Approved' },
+      etihadRail: { status: 'N/A', remarks: 'No rail interface' },
+      etisalat: { status: 'Approved', refNo: 'ETI-9921', updatedDate: '2026-08-01', remarks: 'Approved' },
+      itsDept: { status: 'Approved', refNo: 'ITS-3301', updatedDate: '2026-08-05', remarks: 'Approved' },
+      parking: { status: 'Approved', refNo: 'PRK-1120', updatedDate: '2026-08-02', remarks: 'Approved' },
+      ptaPlanning: { status: 'Approved', refNo: 'PTA-8812', updatedDate: '2026-08-01', remarks: 'Approved' },
+      railAgency: { status: 'N/A', remarks: 'No metro alignment' },
+      roadFacilityMaint: { status: 'Approved', refNo: 'RFM-4411', updatedDate: '2026-08-06', remarks: 'Approved' },
+      roadDept: { status: 'Approved', refNo: 'RD-0012', updatedDate: '2026-08-06', remarks: 'Approved' },
+      rtaRow: { status: 'Approved', refNo: 'ROW-2026-100', updatedDate: '2026-08-09', remarks: 'Master NOC Released' },
+      environmental: { status: 'Approved', refNo: 'ENV-1002', updatedDate: '2026-08-03', remarks: 'Approved' },
+      trafficDept: { status: 'Approved', refNo: 'TRF-5512', updatedDate: '2026-08-07', remarks: 'Approved' },
+      tabreed: { status: 'Approved', refNo: 'TAB-3302', updatedDate: '2026-08-02', remarks: 'Approved' },
+      dusup: { status: 'Approved', refNo: 'DUSUP-091', updatedDate: '2026-08-04', remarks: 'Approved' },
+      trafficEng: { status: 'Approved', refNo: 'TE-8812', updatedDate: '2026-08-07', remarks: 'Approved' }
+    },
+    history: [
+      { id: 'h3', timestamp: '2026-08-09 09:00', author: 'Eng. Khalid Al-Zarooni', authorityKey: 'OVERALL', previousStatus: 'In Progress', newStatus: 'Approved', comment: 'RTA ROW issued Master NOC #ROW-2026-100' }
+    ]
+  },
+  {
+    id: 'noc-003',
+    nocNumber: 'NOC/2026/1154',
+    projectCode: 'DS-2024-88',
+    project: 'Dubai South Arterial Road & Chilled Water Main Pipeline Network',
+    client: 'Dubai South / Expo City Authority',
+    location: 'Dubai South Zone 3, Near Al Maktoum Airport Logistics Corridor',
+    overallStatus: 'Critical Delay',
+    lastUpdated: today,
+    generalRemarks: 'Urgent resolution required for DUSUP gas main protection slab NOC.',
+    authorities: {
+      dewa: { status: 'Approved', refNo: 'DEWA-9012', updatedDate: '2026-08-02', remarks: 'Approved' },
+      sewerageRecycle: { status: 'Approved', refNo: 'DM-SEW-0021', updatedDate: '2026-08-03', remarks: 'Approved' },
+      agricultureIrrigation: { status: 'Approved', refNo: 'DM-AGR-1022', updatedDate: '2026-08-02', remarks: 'Approved' },
+      drainage: { status: 'Approved', refNo: 'DM-DRN-3312', updatedDate: '2026-08-04', remarks: 'Approved' },
+      du: { status: 'Approved', refNo: 'DU-7712', updatedDate: '2026-07-29', remarks: 'Approved' },
+      empowerEmicool: { status: 'Approved', refNo: 'EMP-0012', updatedDate: '2026-08-01', remarks: 'Approved' },
+      etihadRail: { status: 'Conditional', refNo: 'ER-2026-088', updatedDate: '2026-08-05', remarks: 'Heavy load crossing method statement pending approval' },
+      etisalat: { status: 'Approved', refNo: 'ETI-1102', updatedDate: '2026-08-01', remarks: 'Approved' },
+      itsDept: { status: 'Approved', refNo: 'ITS-8812', updatedDate: '2026-08-06', remarks: 'Approved' },
+      parking: { status: 'N/A', remarks: 'No public parking affected' },
+      ptaPlanning: { status: 'Approved', refNo: 'PTA-0012', updatedDate: '2026-08-02', remarks: 'Approved' },
+      railAgency: { status: 'N/A', remarks: 'Outside metro line' },
+      roadFacilityMaint: { status: 'Approved', refNo: 'RFM-8831', updatedDate: '2026-08-08', remarks: 'Approved' },
+      roadDept: { status: 'Under Review', refNo: 'RD-9912', updatedDate: '2026-08-09', remarks: 'Pavement design review under way' },
+      rtaRow: { status: 'Pending Submission', remarks: 'Awaiting DUSUP & Road Dept clearances before final submittal' },
+      environmental: { status: 'Approved', refNo: 'ENV-3301', updatedDate: '2026-08-03', remarks: 'Approved' },
+      trafficDept: { status: 'Approved', refNo: 'TRF-1102', updatedDate: '2026-08-06', remarks: 'Approved' },
+      tabreed: { status: 'Approved', refNo: 'TAB-0019', updatedDate: '2026-08-02', remarks: 'Approved' },
+      dusup: { status: 'Rejected', refNo: 'DUSUP-REJ-04', updatedDate: '2026-08-10', remarks: 'Slab thickness insufficient over 24-inch gas main. Revised structural calculation required.' },
+      trafficEng: { status: 'Approved', refNo: 'TE-0021', updatedDate: '2026-08-06', remarks: 'Approved' }
+    },
+    history: [
+      { id: 'h4', timestamp: '2026-08-10 16:45', author: 'Eng. Mohammed Hassan (NOC Coordinator)', authorityKey: 'dusup', previousStatus: 'Under Review', newStatus: 'Rejected', comment: 'DUSUP returned objection notice: protection slab thickness must be increased to 400mm with rebar grid T20@150.' }
+    ]
+  },
+  {
+    id: 'noc-004',
+    nocNumber: 'NOC/2026/0339',
+    projectCode: 'P-2025-14',
+    project: 'Al Khail Road Interchange 5 Ramp Extension & Storm Water Outfall',
+    client: 'Roads & Transport Authority (RTA)',
+    location: 'Al Khail Road (E44) / Meydan Road Junction',
+    overallStatus: 'In Progress',
+    lastUpdated: '2026-08-08',
+    generalRemarks: 'Traffic engineering and DEWA approvals complete. Pending PTA bus rerouting review.',
+    authorities: {
+      dewa: { status: 'Approved', refNo: 'DEWA-8801', updatedDate: '2026-08-03', remarks: 'Approved' },
+      sewerageRecycle: { status: 'Approved', refNo: 'DM-SEW-1102', updatedDate: '2026-08-01', remarks: 'Approved' },
+      agricultureIrrigation: { status: 'Approved', refNo: 'DM-AGR-0012', updatedDate: '2026-08-02', remarks: 'Approved' },
+      drainage: { status: 'Approved', refNo: 'DM-DRN-9081', updatedDate: '2026-08-05', remarks: 'Outfall velocity calculation accepted' },
+      du: { status: 'Approved', refNo: 'DU-3301', updatedDate: '2026-08-01', remarks: 'Approved' },
+      empowerEmicool: { status: 'Approved', refNo: 'EMP-1120', updatedDate: '2026-08-02', remarks: 'Approved' },
+      etihadRail: { status: 'N/A', remarks: 'N/A' },
+      etisalat: { status: 'Approved', refNo: 'ETI-5521', updatedDate: '2026-08-01', remarks: 'Approved' },
+      itsDept: { status: 'Approved', refNo: 'ITS-1029', updatedDate: '2026-08-04', remarks: 'Approved' },
+      parking: { status: 'Approved', refNo: 'PRK-8821', updatedDate: '2026-08-03', remarks: 'Approved' },
+      ptaPlanning: { status: 'Under Review', refNo: 'PTA-5520', updatedDate: '2026-08-07', remarks: 'Bus stop relocation plan under review' },
+      railAgency: { status: 'N/A', remarks: 'N/A' },
+      roadFacilityMaint: { status: 'Approved', refNo: 'RFM-1102', updatedDate: '2026-08-06', remarks: 'Approved' },
+      roadDept: { status: 'Approved', refNo: 'RD-8812', updatedDate: '2026-08-06', remarks: 'Approved' },
+      rtaRow: { status: 'Under Review', refNo: 'ROW-2026-221', updatedDate: '2026-08-08', remarks: 'Awaiting PTA approval prior to release' },
+      environmental: { status: 'Approved', refNo: 'ENV-8820', updatedDate: '2026-08-02', remarks: 'Approved' },
+      trafficDept: { status: 'Approved', refNo: 'TRF-3301', updatedDate: '2026-08-06', remarks: 'Detour layout approved' },
+      tabreed: { status: 'N/A', remarks: 'N/A' },
+      dusup: { status: 'Approved', refNo: 'DUSUP-551', updatedDate: '2026-08-04', remarks: 'Approved' },
+      trafficEng: { status: 'Approved', refNo: 'TE-9920', updatedDate: '2026-08-05', remarks: 'Approved' }
+    },
+    history: [
+      { id: 'h5', timestamp: '2026-08-07 10:20', author: 'Eng. Fatima Al-Shamsi', authorityKey: 'ptaPlanning', previousStatus: 'Pending Submission', newStatus: 'Under Review', comment: 'Submitted bus stop relocation drawings for Meydan Road' }
+    ]
+  },
+  {
+    id: 'noc-005',
+    nocNumber: 'NOC/2026/1208',
+    projectCode: 'JUM-DN-02',
+    project: 'Jumeirah Beach Road Drainage Pipe Renewal & Trenchless Microtunnelling',
+    client: 'Dubai Municipality (DM)',
+    location: 'Jumeirah 2, Canal Outfall to Street 12',
+    overallStatus: 'In Progress',
+    lastUpdated: today,
+    generalRemarks: 'Environmental and DM Drainage approvals complete. Road Dept and Traffic police review in progress.',
+    authorities: {
+      dewa: { status: 'Approved', refNo: 'DEWA-0012', updatedDate: '2026-08-04', remarks: 'Water trial pits verified' },
+      sewerageRecycle: { status: 'Approved', refNo: 'DM-SEW-8812', updatedDate: '2026-08-02', remarks: 'Approved' },
+      agricultureIrrigation: { status: 'Approved', refNo: 'DM-AGR-3312', updatedDate: '2026-08-01', remarks: 'Approved' },
+      drainage: { status: 'Approved', refNo: 'DM-DRN-0019', updatedDate: '2026-08-06', remarks: 'Owner department approval signed' },
+      du: { status: 'Approved', refNo: 'DU-9920', updatedDate: '2026-08-01', remarks: 'Approved' },
+      empowerEmicool: { status: 'Approved', refNo: 'EMP-3310', updatedDate: '2026-08-02', remarks: 'Approved' },
+      etihadRail: { status: 'N/A', remarks: 'N/A' },
+      etisalat: { status: 'Approved', refNo: 'ETI-2201', updatedDate: '2026-08-02', remarks: 'Approved' },
+      itsDept: { status: 'Approved', refNo: 'ITS-0012', updatedDate: '2026-08-05', remarks: 'Approved' },
+      parking: { status: 'Conditional', refNo: 'PRK-9901', updatedDate: '2026-08-07', remarks: 'Pay 12 parking spaces fee during trenching' },
+      ptaPlanning: { status: 'Approved', refNo: 'PTA-1029', updatedDate: '2026-08-03', remarks: 'Approved' },
+      railAgency: { status: 'N/A', remarks: 'N/A' },
+      roadFacilityMaint: { status: 'Under Review', refNo: 'RFM-5521', updatedDate: '2026-08-09', remarks: 'Microtunnelling jack pit location review' },
+      roadDept: { status: 'Under Review', refNo: 'RD-1029', updatedDate: '2026-08-09', remarks: 'In review' },
+      rtaRow: { status: 'Under Review', refNo: 'ROW-2026-401', updatedDate: '2026-08-08', remarks: 'Pending RFM & Road Dept sign-offs' },
+      environmental: { status: 'Approved', refNo: 'ENV-9912', updatedDate: '2026-08-01', remarks: 'Approved' },
+      trafficDept: { status: 'Under Review', refNo: 'TRF-0012', updatedDate: '2026-08-10', remarks: 'Night shift working permit requested' },
+      tabreed: { status: 'N/A', remarks: 'N/A' },
+      dusup: { status: 'Approved', refNo: 'DUSUP-882', updatedDate: '2026-08-03', remarks: 'Approved' },
+      trafficEng: { status: 'Approved', refNo: 'TE-1102', updatedDate: '2026-08-06', remarks: 'Approved' }
+    },
+    history: [
+      { id: 'h6', timestamp: '2026-08-10 12:00', author: 'Eng. John Smith', authorityKey: 'trafficDept', previousStatus: 'Pending Submission', newStatus: 'Under Review', comment: 'Submitted night-time traffic management plan for Jumeirah Beach Road crossing' }
+    ]
+  }
+];

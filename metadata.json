@@ -1,0 +1,6 @@
+{
+  "name": "NOC Infrastructure Tracker",
+  "description": "Infrastructure No Objection Certificate (NOC) tracker with authority status matrix, daily update uploads, and one-click one-page PDF printable reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
